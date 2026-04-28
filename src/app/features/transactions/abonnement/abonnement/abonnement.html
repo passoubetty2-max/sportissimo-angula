@@ -1,0 +1,256 @@
+<div class="px-4 py-2">
+
+  <!-- PAGE -->
+  <div class="max-w-7xl  space-y-6">
+
+    <!-- HEADER -->
+    <div class="space-y-3">
+
+    </div>
+
+    <!-- MAIN GRID -->
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-6">
+
+      <!-- LEFT -->
+      <div class="xl:col-span-2 space-y-6">
+
+        <!-- COUNTRY -->
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-4 sm:p-6 space-y-6">
+
+          <!-- TOP -->
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+            <h3 class="text-base sm:text-lg font-bold">
+              Choisir le pays
+            </h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto">
+
+              <button
+                
+                class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 transition-all font-semibold disabled:opacity-50 text-sm">
+
+              </button>
+
+              <a
+                routerLink="/payment"
+                class="px-4 py-3 rounded-2xl bg-[#0099FF] hover:bg-blue-700 transition-all font-semibold text-center text-sm">
+                Paiement
+              </a>
+
+            </div>
+
+          </div>
+
+          <!-- COUNTRIES -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+
+            <!-- RDC -->
+            <label
+              class="bg-white rounded-3xl p-4 cursor-pointer border-2 transition-all"
+              [ngClass]="selectedCountry==='DRC' ? 'border-[#0099FF]' : 'border-transparent'">
+
+              <input type="radio" class="hidden" (click)="selectCountry('DRC')" />
+
+              <div class="flex items-center gap-3">
+                <img src="https://static.vecteezy.com/system/resources/previews/015/272/186/original/democratic-republic-of-the-congo-3d-rounded-flag-with-transparent-background-free-png.png"
+                     class="w-10 h-10 rounded-full">
+
+                <div>
+                  <p class="text-slate-900 font-black text-sm">RDC</p>
+                  <p class="text-slate-400 text-xs">+243 / CDF</p>
+                </div>
+              </div>
+
+            </label>
+
+            <!-- Uganda -->
+            <label
+              class="bg-white rounded-3xl p-4 cursor-pointer border-2 transition-all"
+              [ngClass]="selectedCountry==='Uganda' ? 'border-[#0099FF]' : 'border-transparent'">
+
+              <input type="radio" class="hidden" (click)="selectCountry('Uganda')" />
+
+              <div class="flex items-center gap-3">
+                <img src="https://static.vecteezy.com/system/resources/previews/015/272/098/large_2x/uganda-3d-rounded-flag-with-transparent-background-free-png.png"
+                     class="w-10 h-10 rounded-full">
+
+                <div>
+                  <p class="text-slate-900 font-black text-sm">Uganda</p>
+                  <p class="text-slate-400 text-xs">+256 / UGX</p>
+                </div>
+              </div>
+
+            </label>
+
+            <!-- Kenya -->
+            <label
+              class="bg-white rounded-3xl p-4 cursor-pointer border-2 transition-all"
+              [ngClass]="selectedCountry==='Kenya' ? 'border-[#0099FF]' : 'border-transparent'">
+
+              <input type="radio" class="hidden" (click)="selectCountry('Kenya')" />
+
+              <div class="flex items-center gap-3">
+                <img src="https://png.pngtree.com/png-vector/20240827/ourlarge/pngtree-round-kenya-flag-on-transparent-background-vector-png-image_13597051.png"
+                     class="w-10 h-10 rounded-full">
+
+                <div>
+                  <p class="text-slate-900 font-black text-sm">Kenya</p>
+                  <p class="text-slate-400 text-xs">+254 / KES</p>
+                </div>
+              </div>
+
+            </label>
+
+          </div>
+
+        </div>
+
+        <!-- FORM -->
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-4 sm:p-6 space-y-6">
+
+          <!-- PHONE -->
+          <div class="space-y-2">
+
+            <label class="text-sm text-slate-400">
+              Numéro de téléphone
+            </label>
+
+            <div class="bg-white rounded-2xl px-4 py-4 flex items-center gap-3">
+
+              <span class="text-slate-900 font-black text-sm">
+                {{ prefix }}
+              </span>
+
+              <input
+                type="text"
+                [(ngModel)]="phone"
+                placeholder="812345678"
+                (input)="onPhoneinput($event)"
+                class="flex-1 bg-transparent outline-none text-slate-900 text-sm">
+
+            </div>
+
+          </div>
+
+          <!-- MONTHS -->
+          <div class="space-y-2">
+
+            <label class="text-sm text-slate-400">
+              Nombre de mois
+            </label>
+
+            <div class="bg-white rounded-2xl px-3 py-3 flex items-center justify-between gap-2">
+
+              <button
+                type="button"
+                (click)="decrementMonths()"
+                class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-400 text-slate-900 font-black">
+                -
+              </button>
+
+              <input
+                type="number"
+                readonly
+                [(ngModel)]="nbre_mois"
+                class="w-16 sm:w-20 text-center text-xl sm:text-2xl font-black text-slate-900 outline-none">
+
+              <button
+                type="button"
+                (click)="incrementMonths()"
+                class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-[#0099FF] text-white font-black">
+                +
+              </button>
+
+            </div>
+
+          </div>
+
+          <!-- CTA -->
+          <button
+            (click)="confirmerRecharge()"
+            [disabled]="isLoading() || nbre_mois===0"
+            class="w-full py-4 sm:py-5 rounded-3xl bg-[#0099FF] hover:bg-blue-700 transition-all font-black text-base sm:text-lg shadow-2xl disabled:opacity-50">
+
+            <span *ngIf="!isLoading()">
+              Renouveler l'abonnement
+            </span>
+
+            <span *ngIf="isLoading()">
+              Traitement...
+            </span>
+
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- RIGHT -->
+      <div class="space-y-6">
+
+        <!-- CARD -->
+        <div class="rounded-3xl bg-linear-to-br from-[#0099FF] to-blue-700 p-5 sm:p-6 shadow-2xl">
+
+          <p class="text-white/70 text-xs uppercase tracking-[0.25em]">
+            Total à payer
+          </p>
+
+          <h2 class="text-3xl sm:text-4xl font-black mt-3 wrap-break-words">
+            {{ total | number:'1.0-0' }} {{ devise }}
+          </h2>
+
+          <div class="mt-6 flex justify-between text-sm text-white/80">
+            <span>{{ nbre_mois }} mois</span>
+            <span>{{ prefix }}</span>
+          </div>
+
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="rounded-3xl bg-white/5 border border-white/10 p-5 sm:p-6 space-y-5">
+
+          <h3 class="text-lg font-bold">
+            Résumé
+          </h3>
+
+          <div class="space-y-4">
+
+            <div class="flex justify-between text-sm gap-4">
+              <span class="text-slate-400">Montant mensuel</span>
+              <span class="text-right">{{ montant | number:'1.0-0' }} {{ devise }}</span>
+            </div>
+
+            <div class="flex justify-between text-sm gap-4">
+              <span class="text-slate-400">Nombre de mois</span>
+              <span>{{ nbre_mois }}</span>
+            </div>
+
+            <div class="border-t border-white/10 pt-4 flex justify-between text-lg sm:text-xl font-black gap-4">
+              <span>Total</span>
+              <span class="text-right">{{ total | number:'1.0-0' }} {{ devise }}</span>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- COMPONENTS -->
+  @if (toastMessage()) {
+    <app-toast [message]="toastMessage()" [type]="toastType()"></app-toast>
+  }
+
+  <app-confirmation-modal 
+    *ngIf="showModal"
+    [message]="'Voulez-vous vraiment renouveler l\'abonnement de ' + nbre_mois + ' mois pour ' + total + ' ' + devise + ' ?'"
+    (confirmed)="onModalResult($event)">
+  </app-confirmation-modal>
+
+
+</div>
