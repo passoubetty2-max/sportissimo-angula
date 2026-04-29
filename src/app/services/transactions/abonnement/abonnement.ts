@@ -3,6 +3,8 @@ import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { Abonnement } from '../../../models/abonnement/abonnement';
+import { PaginatedResponse } from '../../../models/abonnement/paginated-response';
+import { AbonnementShow } from '../../../models/abonnement/abonnement-show';
 
 
 
@@ -16,6 +18,10 @@ export class ApiHub {
 
   constructor(private http:HttpClient){}
 
+    //GET
+getAbonnements(page: number = 1): Observable<PaginatedResponse<AbonnementShow>> {
+  return this.http.get<PaginatedResponse<AbonnementShow>>(`${this.baseUrl}?page=${page}`);
+}
 
   // POST
   createAbonnement(data: Abonnement): Observable<Abonnement> {
