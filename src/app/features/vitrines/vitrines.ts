@@ -29,8 +29,8 @@ export class VitrineComponent implements OnInit {
   activities: Activity[] = [
     { name: 'Football', image: 'assets/soccer.jpg' },
     { name: 'Basketball', image: 'assets/bask.png' },
-    { name: 'football femmes', image: 'assets/team.jpg' }, // Image générique pour la natation
-    { name: 'Athlétisme', image: 'assets/training.jpg' }, // Image générique pour l'athlétisme
+    { name: 'football femmes', image: 'assets/team.jpg' },
+    { name: 'Athlétisme', image: 'assets/training.jpg' },
     { name: 'Tennis', image: 'assets/tennis (3).jpg' },
     { name: 'Judo', image: 'assets/activity-karate.png' },
     { name: 'Gymnastique', image: 'assets/gymnastics (3).jpg' },
@@ -39,14 +39,11 @@ export class VitrineComponent implements OnInit {
     { name: 'self', image: 'assets/self.png' },
     { name: 'karate', image: 'assets/karate.png' },
     { name: 'natation', image: 'assets/natation.png' },
-
-    // Ajoutez d'autres activités ici avec leurs images
   ];
 
   constructor() {}
 
   ngOnInit(): void {
-    // Initialiser les animations après un court délai
     setTimeout(() => {
       this.heroVisible = true;
     }, 100);
@@ -54,10 +51,8 @@ export class VitrineComponent implements OnInit {
 
   @HostListener('window:scroll', [])
   onWindowScroll() {
-    // Effet de la navbar au scroll
     this.isNavbarScrolled = window.scrollY > 50;
 
-    // Animations au scroll pour les sections
     this.checkVisibility(this.activitiesSection, 'activitiesHeaderVisible', 'activitiesVisible');
     this.checkVisibility(this.parentsSection, 'parentsVisible');
   }
@@ -74,20 +69,25 @@ export class VitrineComponent implements OnInit {
     }
   }
 
+  // ✅ CORRECTION
   scrollToActivities() {
-    this.activitiesSection.nativeElement.scrollIntoView({ behavior: 'smooth' });
+    if (this.activitiesSection) {
+      const yOffset = -80;
+      const element = this.activitiesSection.nativeElement;
+
+      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
+
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }
   }
 
-  // Méthodes pour les formulaires de connexion/inscription (à implémenter)
   onLoginSubmit(event: Event) {
     event.preventDefault();
     console.log('Login form submitted');
-    // Logique de connexion ici
   }
 
   onRegisterSubmit(event: Event) {
     event.preventDefault();
     console.log('Register form submitted');
-    // Logique d'inscription ici
   }
 }
