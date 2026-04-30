@@ -26,9 +26,16 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full lg:w-auto">
 
-              <button
-                
+               <button
+                (click)="loadHistorique()"
+                [disabled]="isLoading()"
                 class="px-4 py-3 rounded-2xl bg-white/10 hover:bg-white/15 transition-all font-semibold disabled:opacity-50 text-sm">
+
+                @if (!isLoading()) {
+                  Historique d'abonnement
+                } @else {
+                  Chargement...
+                }
 
               </button>
 
@@ -251,6 +258,12 @@
     [message]="'Voulez-vous vraiment renouveler l\'abonnement de ' + nbre_mois + ' mois pour ' + total + ' ' + devise + ' ?'"
     (confirmed)="onModalResult($event)">
   </app-confirmation-modal>
+
+    @if (showHistorique) {
+    <app-historique-abonnement
+      (closed)="showHistorique=false">
+    </app-historique-abonnement>
+  }
 
 
 </div>

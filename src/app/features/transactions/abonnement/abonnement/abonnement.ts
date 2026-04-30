@@ -7,12 +7,13 @@ import { Toast } from "../toast/toast";
 import { finalize } from 'rxjs';
 import { ConfirmationModalComponent } from '../confirmation-modal/confirmation-modal';
 import { RouterModule, Router } from '@angular/router';
-
+import { HistoriqueAbonnement } from '../historique-abonnement/historique-abonnement';
+import { AbonnementShow } from '../../../../models/abonnement/abonnement-show';
 
 @Component({
   selector: 'app-paiement',
   standalone: true,
-  imports: [CommonModule, FormsModule, Toast, ConfirmationModalComponent, RouterModule],
+  imports: [CommonModule, FormsModule, Toast, ConfirmationModalComponent, RouterModule, HistoriqueAbonnement],
   templateUrl: './abonnement.html',
   styleUrl: './abonnement.css',
 })
@@ -29,6 +30,9 @@ export class Paiement {
   nbre_mois: number = 0;
   total: number = 0;
   showModal = false;
+  showHistorique = false;
+  abonnements: AbonnementShow[] = [];
+  pagination:any;
  
   selectMethod(method: string) {
     this.selectedMethod = method;
@@ -133,6 +137,12 @@ onModalResult(result: boolean) {
       }
     });
 }
+
+loadHistorique(page: number = 1) {
+  this.showHistorique = true;
+  
+}
+
 
 
 }
