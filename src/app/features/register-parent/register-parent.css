@@ -1,0 +1,97 @@
+/* Animation d'apparition */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Style pour l'input date */
+input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+/* Style pour le select */
+select option {
+  background-color: #0f172a; /* slate-900 */
+  color: white;
+}
+
+/* Animation de pulsation personnalisée */
+@keyframes customPulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.animate-pulse {
+  animation: customPulse 3s ease-in-out infinite;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .text-5xl {
+    font-size: 2.5rem;
+  }
+
+  .p-8 {
+    padding: 1.5rem;
+  }
+
+  .md\:p-16 {
+    padding: 1.5rem;
+  }
+}
+
+/* Style pour les messages d'erreur */
+.text-red-400 {
+  text-shadow: 0 0 10px rgba(248, 113, 113, 0.3);
+}
+
+/* Style pour le bouton */
+button:not(:disabled) {
+  transform: translateY(0);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background-color 0.2s;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.3);
+}
+
+button:disabled {
+  transform: none;
+}
+
+/* Style pour les inputs au focus */
+input:focus,
+select:focus {
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+
