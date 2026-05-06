@@ -1,0 +1,137 @@
+<section class="min-h-screen w-full flex items-center justify-center px-4 py-10
+  bg-slate-100 dark:bg-[#081a33]">
+
+  <!-- CARD PRINCIPALE -->
+  <div class="w-full max-w-4xl rounded-2xl shadow-2xl p-10
+    bg-white text-gray-900
+    dark:bg-white/10 dark:text-white
+    border border-gray-200 dark:border-white/10
+    backdrop-blur-lg">
+
+    <!-- TITRE -->
+    <h2 class="text-3xl font-bold text-center mb-10 py-4 rounded-xl
+      bg-slate-200 text-blue-600
+      dark:bg-[#0b1f3a] dark:text-[#0099FF]">
+      Créer une activité
+    </h2>
+
+    <form class="space-y-8">
+
+      <!-- GRID -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 justify-items-center">
+
+        <!-- NOM -->
+        <div class="w-full max-w-md flex flex-col">
+          <label class="mb-2 font-medium">Nom</label>
+          <input
+            type="text"
+            [(ngModel)]="name"
+            name="name"
+            class="w-full px-4 py-3 rounded-lg
+              bg-gray-50 text-gray-900
+              dark:bg-gray-800 dark:text-white
+              border border-gray-300 dark:border-white/10
+              focus:ring-2 focus:ring-[#1CA7EC]"
+          />
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="w-full max-w-md flex flex-col">
+          <label class="mb-2 font-medium">Description</label>
+          <input
+            type="text"
+            [(ngModel)]="description"
+            name="description"
+            class="w-full px-4 py-3 rounded-lg
+              bg-gray-50 text-gray-900
+              dark:bg-gray-800 dark:text-white
+              border border-gray-300 dark:border-white/10
+              focus:ring-2 focus:ring-[#1CA7EC]"
+          />
+        </div>
+
+        <!-- DATE DEBUT -->
+        <div class="w-full max-w-md flex flex-col">
+          <label class="mb-2 font-medium">Date début</label>
+          <input
+            type="date"
+            [(ngModel)]="date_debut"
+            name="date_debut"
+            class="w-full px-4 py-3 rounded-lg
+              bg-white text-gray-900
+              dark:bg-gray-800 dark:text-white
+              border border-gray-300 dark:border-white/10
+              focus:ring-2 focus:ring-[#1CA7EC]"
+          />
+        </div>
+
+        <!-- DATE FIN -->
+        <div class="w-full max-w-md flex flex-col">
+          <label class="mb-2 font-medium">Date fin</label>
+          <input
+            type="date"
+            [(ngModel)]="date_fin"
+            name="date_fin"
+            class="w-full px-4 py-3 rounded-lg
+              bg-white text-gray-900
+              dark:bg-gray-800 dark:text-white
+              border border-gray-300 dark:border-white/10
+              focus:ring-2 focus:ring-[#1CA7EC]"
+          />
+        </div>
+
+        <!-- TERRAINS -->
+        <div class="w-full max-w-md flex flex-col sm:col-span-2">
+          <label class="mb-2 font-medium">Terrains</label>
+          <input
+            type="text"
+            [(ngModel)]="terrains"
+            name="terrain_ids"
+            class="w-full px-4 py-3 rounded-lg
+              bg-gray-50 text-gray-900
+              dark:bg-gray-800 dark:text-white
+              border border-gray-300 dark:border-white/10
+              focus:ring-2 focus:ring-[#1CA7EC]"
+          />
+        </div>
+
+      </div>
+
+      <!-- BOUTON -->
+      <div class="flex justify-end">
+        <button
+          type="button"
+          (click)="createActivity()"
+          class="px-8 py-3 rounded-lg font-semibold text-white
+            bg-blue-600 hover:bg-blue-700 transition shadow-md">
+          Créer
+        </button>
+      </div>
+
+      <!-- TABLE -->
+      <div class="overflow-x-auto mt-10 rounded-xl border border-gray-200 dark:border-white/10">
+        <table class="w-full text-left">
+
+          <tbody>
+            @for (activite of activites; track activite.id) {
+              <tr class="border-b border-gray-200 dark:border-white/10
+                hover:bg-gray-100 dark:hover:bg-white/5 transition">
+
+                <td class="px-4 py-3">{{ activite.name }}</td>
+                <td class="px-4 py-3 text-gray-600 dark:text-white/70">
+                  {{ activite.description }}
+                </td>
+                <td class="px-4 py-3">{{ activite.date_debut }}</td>
+                <td class="px-4 py-3">{{ activite.date_fin }}</td>
+                <td class="px-4 py-3">{{ activite.terrain_ids }}</td>
+
+              </tr>
+            }
+          </tbody>
+
+        </table>
+      </div>
+
+    </form>
+  </div>
+</section>
